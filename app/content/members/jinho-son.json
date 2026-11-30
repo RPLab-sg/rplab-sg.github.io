@@ -128,8 +128,12 @@
           "en": "2024.05 – 2024.10"
         },
         "title": {
-          "ko": "(주)아크릴 · 전무",
-          "en": "Acryl · Executive Vice President"
+          "ko": "(주)아크릴 · CSO, 전무",
+          "en": "Acryl · CSO, Executive Vice President"
+        },
+        "note": {
+          "ko": "인공지능 사업화",
+          "en": "AI commercialization"
         }
       },
       {
@@ -138,8 +142,12 @@
           "en": "2021.03 – 2024.04"
         },
         "title": {
-          "ko": "(주)엔젤로보틱스 · 이사",
-          "en": "Angel Robotics · Director"
+          "ko": "(주)엔젤로보틱스 · CTO, 이사",
+          "en": "Angel Robotics · CTO, Director"
+        },
+        "note": {
+          "ko": "로봇개발 및 사업화",
+          "en": "Robot development and commercialization"
         }
       },
       {
@@ -150,6 +158,10 @@
         "title": {
           "ko": "(주)에스디옵틱스 · 전무",
           "en": "SD Optics · Executive Vice President"
+        },
+        "note": {
+          "ko": "신사업개발",
+          "en": "New business development"
         }
       },
       {
@@ -230,16 +242,6 @@
         "note": {
           "ko": "기지국 장비 소프트웨어 개발",
           "en": "Base station software development"
-        }
-      },
-      {
-        "period": {
-          "ko": "1993.04 – 2000.01",
-          "en": "1993.04 – 2000.01"
-        },
-        "title": {
-          "ko": "LG이노텍",
-          "en": "LG Innotek"
         }
       },
       {
