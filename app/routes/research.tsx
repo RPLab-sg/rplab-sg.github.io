@@ -41,6 +41,7 @@ export default function ResearchPage() {
   const { locale, axes } = useLoaderData<typeof loader>();
   const ids = useMemo(() => axes.map((a) => a.id), [axes]);
   const active = useActiveSection(ids);
+  const [roboticsPhotoIndex, setRoboticsPhotoIndex] = useState(0);
   useRevealOnScroll(locale);
 
   return (
@@ -82,15 +83,33 @@ export default function ResearchPage() {
                 {axis.title}
               </h2>
               <ChipList items={pick(axis.keywords, locale)} size="sm" />
-              {axis.images && axis.images.length > 1 ? (
-                <PhotoCarousel images={axis.images} locale={locale} className={styles.gallery} />
-              ) : (
-                <Media
-                  image={axis.images?.[0] ?? axis.image}
-                  locale={locale}
-                  className={styles.photo}
-                />
-              )}
+              <figure className={styles.media}>
+                {axis.images && axis.images.length > 1 ? (
+                  <PhotoCarousel
+                    images={axis.images}
+                    locale={locale}
+                    onIndexChange={axis.id === 'robotics' ? setRoboticsPhotoIndex : undefined}
+                  />
+                ) : (
+                  <Media
+                    image={axis.images?.[0] ?? axis.image}
+                    locale={locale}
+                    className={styles.photo}
+                  />
+                )}
+                {axis.id === 'robotics' && roboticsPhotoIndex === 1 && (
+                  <figcaption className={styles.mediaCaption}>
+                    <a
+                      href="https://www.lg.co.kr/media/release/9888"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      lang="ko"
+                    >
+                      LG전자, 'LG 클로이 로봇’ 개발자 ‘오픈 이노베이션'
+                    </a>
+                  </figcaption>
+                )}
+              </figure>
               <div className={styles.body}>
                 {pick(axis.body, locale).map((p, i) => (
                   <p key={i}>{p}</p>

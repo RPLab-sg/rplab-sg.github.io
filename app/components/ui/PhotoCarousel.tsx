@@ -8,10 +8,12 @@ export function PhotoCarousel({
   images,
   locale,
   className,
+  onIndexChange,
 }: {
   images: ImageRef[];
   locale: Locale;
   className?: string;
+  onIndexChange?: ((index: number) => void) | undefined;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number } | null>(null);
@@ -27,7 +29,10 @@ export function PhotoCarousel({
 
   const onScroll = () => {
     const el = track.current;
-    if (el) setIndex(Math.round(el.scrollLeft / el.clientWidth));
+    if (!el || !el.clientWidth) return;
+    const next = Math.round(el.scrollLeft / el.clientWidth);
+    setIndex(next);
+    onIndexChange?.(next);
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
