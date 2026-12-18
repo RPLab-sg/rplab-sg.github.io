@@ -1,0 +1,30 @@
+{
+  "slug": "2026-sogang-capstone-design-competition",
+  "status": "published",
+  "publishedAt": "2026-12-11",
+  "category": "award",
+  "title": {
+    "ko": "지도팀 pipeboy, 2026년도 2학기 서강대학교 캡스톤디자인 경진대회 대상 수상",
+    "en": "Prof. Jinho Son’s team pipeboy wins the Grand Prize at Sogang University’s Fall 2026 Capstone Design Competition"
+  },
+  "detail": {
+    "ko": "서강대 총장상 · 자율 차량 내 소화물 적재/하역을 위한 로봇 매니퓰레이터 시스템 개발",
+    "en": "Sogang University President’s Award · Robotic manipulator system for loading and unloading parcels in autonomous vehicles"
+  },
+  "summary": {
+    "ko": "손진호 교수가 지도한 pipeboy 팀이 ‘자율 차량 내 소화물 적재/하역을 위한 로봇 매니퓰레이터 시스템 개발’을 출품해 서강대학교 캡스톤디자인 경진대회에서 대상(총장상)을 받았습니다.",
+    "en": "Team pipeboy, advised by Prof. Jinho Son, received the Grand Prize (Sogang University President’s Award) for developing a robotic manipulator system for loading and unloading parcels in autonomous vehicles."
+  },
+  "body": {
+    "ko": [],
+    "en": []
+  },
+  "href": "https://n.news.naver.com/mnews/article/025/0003571892?sid=102",
+  "cover": {
+    "src": "/images/news/2026-sogang-capstone-design-competition.jpg",
+    "alt": {
+      "ko": "2026학년도 2학기 서강대학교 캡스톤디자인 경진대회 현장",
+      "en": "Sogang University’s Fall 2026 Capstone Design Competition"
+    }
+  }
+}
