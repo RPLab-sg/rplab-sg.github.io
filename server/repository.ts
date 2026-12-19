@@ -86,7 +86,43 @@ export function githubStore(env: NodeJS.ProcessEnv): Store {
 }
 export function remoteStore(request: RequestGitHub): Store {
   let cache: Snapshot | undefined;
-  const blobs = new Map<string, string>();
+  let blobs = new Map<string, string>();
+  let documents = new Map<string, unknown>();
+  async function readDocuments(ids: Set<string>) {
+    const next = new Map<string, unknown>();
+    const missing: string[] = [];
+    for (const sha of ids) {
+      if (documents.has(sha)) next.set(sha, documents.get(sha));
+      else missing.push(sha);
+    }
+    for (let start = 0; start < missing.length; start += 50) {
+      const batch = missing.slice(start, start + 50);
+      const fields = batch.map(
+        (sha, i) =>
+          'doc' + i + ':object(oid:' + JSON.stringify(sha) + '){... on Blob {text isTruncated}}',
+      );
+      const [owner, name] = repo.split('/');
+      const result = await request<{
+        data?: {
+          repository?: Record<string, { text: string | null; isTruncated: boolean } | null>;
+        };
+        errors?: unknown;
+      }>('/graphql', {
+        query:
+          'query Content($owner:String!,$name:String!){repository(owner:$owner,name:$name){' +
+          fields.join(' ') +
+          '}}',
+        variables: { owner, name },
+      });
+      for (const [i, sha] of batch.entries()) {
+        const file = result.data?.repository?.['doc' + i];
+        if (result.errors || !file?.text || file.isTruncated)
+          throw new Failure('GitHub 콘텐츠를 모두 읽지 못했습니다.', 502);
+        next.set(sha, JSON.parse(file.text));
+      }
+    }
+    return next;
+  }
   const blob = async (sha: string) =>
     Buffer.from(
       (await request<{ content: string }>(prefix + '/git/blobs/' + sha)).content,
@@ -100,21 +136,25 @@ export function remoteStore(request: RequestGitHub): Store {
       truncated: boolean;
     }>(prefix + '/git/trees/' + sha + '?recursive=1');
     if (data.truncated) throw new Failure('저장소 전체를 읽지 못했습니다.');
-    const docs: Documents = {},
-      images = new Set<string>();
+    const paths = new Map<string, string>();
+    const nextBlobs = new Map<string, string>();
     for (const file of data.tree) {
       if (file.mode !== '100644') continue;
       const src = file.path.slice(6);
       if (file.path.startsWith('public/') && asset.test(src)) {
-        images.add(src);
-        blobs.set(src, file.sha);
+        nextBlobs.set(src, file.sha);
       }
       const key = file.path.match(/^app\/content\/(.+)\.json$/)?.[1];
-      if (key && readable(key)) docs[key] = JSON.parse((await blob(file.sha)).toString());
+      if (key && readable(key)) paths.set(key, file.sha);
     }
+    const next = await readDocuments(new Set(paths.values()));
+    const docs: Documents = {};
+    for (const [key, id] of paths) docs[key] = next.get(id);
     if (!docs['settings/hero'] || !docs['settings/contact'])
       throw new Failure('main 콘텐츠 이전이 필요합니다.');
-    cache = { docs, version: sha, images };
+    documents = next;
+    blobs = nextBlobs;
+    cache = { docs, version: sha, images: new Set(blobs.keys()) };
     return cache;
   }
   return {
