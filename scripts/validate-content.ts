@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { contentSchemas, parseEntry } from '../app/content/schema.ts';
+import { settings, validate } from '../server/validation.ts';
 
 interface Checked {
   slug: string;
@@ -44,6 +45,20 @@ for (const [name, schema] of Object.entries(contentSchemas)) {
       fail(`등록되지 않은 학과입니다: ${entry.education}`);
     const src = (entry.photo ?? entry.image ?? entry.cover)?.src;
     if (src && !existsSync(`public${src}`)) fail(`이미지 파일이 없습니다: public${src}`);
+  }
+}
+
+for (const name of Object.keys(settings)) {
+  const key = 'settings/' + name;
+  const file = 'app/content/' + key + '.json';
+  try {
+    const value = JSON.parse(readFileSync(file, 'utf8'));
+    for (const src of validate(key, value, {})) {
+      if (!existsSync('public' + src)) throw Error('이미지 파일이 없습니다: public' + src);
+    }
+  } catch (error) {
+    failed = true;
+    console.error('✗ ' + file + '\n  ' + (error as Error).message);
   }
 }
 

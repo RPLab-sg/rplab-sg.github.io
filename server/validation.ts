@@ -37,7 +37,7 @@ const axis = z.strictObject({
     .min(1)
     .max(50),
 });
-const settings = {
+export const settings = {
   hero: z.strictObject({ title: required, photo: path, affiliation: required, button: required }),
   contact: z.strictObject({
     email: z.email(),
