@@ -177,3 +177,52 @@ test('한국어 전용 콘텐츠와 빈 영문 번역은 한국어로 표시', a
     db.close();
   }
 });
+
+test('IP HTTPS 로그인과 호스트 검증', async (t) => {
+  const db = new DatabaseSync(':memory:');
+  const origin = 'https://192.0.2.22';
+  const entry = '/admin-' + randomBytes(18).toString('hex');
+  const salt = randomBytes(16).toString('hex');
+  const password = randomBytes(20).toString('hex');
+  const email = 'admin@example.org';
+  const hash = salt + ':' + (await derive(password, salt)).toString('hex');
+  const app = server({ db, store: localStore(db), origin, entry, email, hash, live: false });
+  t.after(async () => {
+    await app.close();
+    db.close();
+  });
+  const headers = { host: new URL(origin).host, origin, 'x-studio': '1' };
+  const form = await app.inject({ url: entry, headers });
+  assert.equal(form.statusCode, 200);
+  assert.match(form.body, /name="password"/);
+  assert.equal((await app.inject({ url: entry + '/login.js', headers })).statusCode, 200);
+  for (const url of ['/', '/admin', '/studio/rp-7k42', '/api/content']) {
+    const response = await app.inject({ url, headers });
+    assert.equal(response.statusCode, 401);
+    assert.equal(response.body.includes(entry), false);
+  }
+  assert.equal(
+    (await app.inject({ url: entry, headers: { host: 'other.example' } })).statusCode,
+    403,
+  );
+  const login = (source: string) =>
+    app.inject({
+      method: 'POST',
+      url: entry,
+      headers: { ...headers, origin: source },
+      payload: { email, password },
+    });
+  assert.equal((await login('https://other.example')).statusCode, 403);
+  const session = await login(origin);
+  assert.equal(session.statusCode, 200);
+  assert.match(
+    String(session.headers['set-cookie']),
+    /^__Host-rplab=.*HttpOnly; SameSite=Strict; Max-Age=3600; Secure/,
+  );
+  const authenticated = { ...headers, cookie: String(session.headers['set-cookie']).split(';')[0] };
+  const content = () => app.inject({ url: '/api/content', headers: authenticated });
+  assert.equal((await content()).statusCode, 200);
+  const logout = await app.inject({ method: 'POST', url: '/api/logout', headers: authenticated });
+  assert.equal(logout.statusCode, 200);
+  assert.equal((await content()).statusCode, 401);
+});

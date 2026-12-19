@@ -31,7 +31,7 @@ export function server({ db, store, origin, entry, email, hash, live }: Config) 
   if (
     origin !== url.origin ||
     (!secure && (origin !== 'http://127.0.0.1:' + url.port || live)) ||
-    !/^\/studio\/[a-z0-9-]{6,80}$/.test(entry) ||
+    !/^\/(?:studio\/[a-z0-9-]{6,80}|admin-[a-f0-9]{36})$/.test(entry) ||
     !z.email().safeParse(email).success ||
     !/^([a-f0-9]{32}):([a-f0-9]{128})$/.test(hash)
   )

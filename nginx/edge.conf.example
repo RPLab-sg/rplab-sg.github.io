@@ -1,6 +1,6 @@
 map $uri $rplab_path {
     default $uri;
-    ~^/studio/ /studio;
+    ~^/(admin-|studio/) /admin;
 }
 
 log_format rplab '$remote_addr [$time_local] "$host" "$request_method $rplab_path $server_protocol" '

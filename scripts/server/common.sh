@@ -5,6 +5,8 @@ readonly RPLAB_DATA=/srv/rplab/data
 readonly ENV_FILE=$RPLAB_DATA/studio.env
 readonly RELEASES=$RPLAB_DATA/releases
 readonly NETWORK=rplab-proxy-network
+readonly EDGE_READY=$RPLAB_DATA/edge-ready
+readonly ORIGIN_BACKUP=$RPLAB_DATA/origin-backup
 readonly STATE=$RPLAB_DATA/releases.state
 export RPLAB_DATA
 
@@ -23,9 +25,26 @@ lock_project() {
   export RPLAB_UID RPLAB_GID
 }
 
-check_domain() {
+check_host() {
+  local octet
+  if [[ $1 =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
+    for octet in ${1//./ }; do
+      if [[ $octet == 0?* ]] || ((10#$octet > 255)); then fail 'IPv4 주소를 확인하세요.'; fi
+    done
+    local a b c
+    IFS=. read -r a b c _ <<< "$1"
+    if ((a == 0 || a == 10 || a == 127 || a >= 224 ||
+        (a == 100 && b >= 64 && b <= 127) || (a == 169 && b == 254) ||
+        (a == 172 && b >= 16 && b <= 31) ||
+        (a == 192 && (b == 168 || (b == 0 && (c == 0 || c == 2)) || (b == 88 && c == 99))) ||
+        (a == 198 && (b == 18 || b == 19 || (b == 51 && c == 100))) ||
+        (a == 203 && b == 0 && c == 113))); then
+      fail '공인 IPv4 주소가 필요합니다.'
+    fi
+    return
+  fi
   [[ ${#1} -le 253 && $1 =~ ^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$ ]] ||
-    fail '관리자 도메인만 소문자로 입력하세요.'
+    fail '공인 IPv4 주소 또는 도메인만 입력하세요.'
 }
 
 private_file() {
@@ -33,14 +52,26 @@ private_file() {
     fail "$1 파일과 권한을 확인하세요 (deploy, 600)."
 }
 
+check_edge_marker() {
+  [[ ! -L $EDGE_READY ]] || fail 'Edge 상태 파일 경로를 확인하세요.'
+  if [[ -e $EDGE_READY ]]; then
+    [[ -f $EDGE_READY && -O $EDGE_READY ]] || fail 'Edge 상태 파일을 확인하세요.'
+    if [[ ! -s $EDGE_READY && ! $RPLAB_DOMAIN =~ ^[0-9.]+$ ]]; then return; fi
+    [[ $(<"$EDGE_READY") == "$RPLAB_DOMAIN" ]] || fail 'Edge 주소와 관리자 주소가 다릅니다.'
+  elif [[ -e $ORIGIN_BACKUP/restoring ]]; then
+    fail '도메인 복원 중입니다. 주소 복원 명령을 다시 실행하세요.'
+  fi
+}
+
 read_config() {
   private_file "$ENV_FILE"
   RPLAB_DOMAIN=$(sed -n 's|^STUDIO_ORIGIN=https://||p' "$ENV_FILE")
-  check_domain "$RPLAB_DOMAIN"
+  check_host "$RPLAB_DOMAIN"
   export RPLAB_DOMAIN
+  if [[ ${1:-} != migrate ]]; then check_edge_marker; fi
   MODE=$(sed -n 's/^STUDIO_PUBLISH=//p' "$ENV_FILE")
   [[ $MODE == local || $MODE == github-main ]] || fail 'STUDIO_PUBLISH 설정을 확인하세요.'
-  grep -Eq '^STUDIO_ENTRY=/studio/[a-f0-9]{36}$' "$ENV_FILE" || fail '로그인 경로를 확인하세요.'
+  grep -Eq '^STUDIO_ENTRY=/(admin-|studio/)[a-f0-9]{36}$' "$ENV_FILE" || fail '로그인 경로를 확인하세요.'
   grep -Eq '^STUDIO_HASH=[a-f0-9]{32}:[a-f0-9]{128}$' "$ENV_FILE" || fail '비밀번호 설정을 확인하세요.'
   if [[ $MODE == github-main ]]; then
     if ! grep -Eq '^APP_ID=[0-9]+$' "$ENV_FILE" || ! grep -Eq '^INSTALLATION_ID=[0-9]+$' "$ENV_FILE"; then
@@ -77,11 +108,16 @@ check_release() {
 
 start_release() {
   compose "$1" up -d --wait --wait-timeout 75 --no-build --pull never --force-recreate || return 1
-  [[ -f $RPLAB_DATA/edge-ready ]] || return 0
+  [[ -f $EDGE_READY ]] || return 0
   local attempt
+  local edge=(-qs --max-time 4 --noproxy '*' --connect-to "$RPLAB_DOMAIN:443:127.0.0.1:443")
   for ((attempt=0; attempt<10; attempt++)); do
-    if curl -qfs --max-time 4 --noproxy '*' --resolve "$RPLAB_DOMAIN:443:127.0.0.1" \
-      "https://$RPLAB_DOMAIN/healthz" | grep -x ok >/dev/null; then return 0; fi
+    if curl "${edge[@]}" --fail "https://$RPLAB_DOMAIN/healthz" | grep -x ok >/dev/null; then
+      if [[ ! -f $ORIGIN_BACKUP/restoring ]]; then return 0; fi
+      if [[ $(curl "${edge[@]}" -o /dev/null -w '%{http_code}' "https://$RPLAB_DOMAIN/api/content") == 401 ]]; then
+        return 0
+      fi
+    fi
     sleep 2
   done
   return 1
@@ -99,6 +135,19 @@ recover() {
   exit "$rc"
 }
 
+finish_origin_restore() {
+  [[ -f $ORIGIN_BACKUP/restoring ]] || return 0
+  [[ ! -L $ORIGIN_BACKUP && -f $EDGE_READY && $(<"$EDGE_READY") == "$RPLAB_DOMAIN" ]] ||
+    fail '이전 주소 백업을 보존했습니다. Edge 상태를 확인하세요.'
+  private_file "$ORIGIN_BACKUP/previous"
+  cmp -s "$ORIGIN_BACKUP/previous" <(grep -E '^STUDIO_(ORIGIN|ENTRY)=' "$ENV_FILE") ||
+    fail '이전 주소와 현재 설정이 달라 백업을 보존했습니다.'
+  local done_dir
+  done_dir=$(mktemp -d "$RPLAB_DATA/restored.XXXXXXXX")
+  mv "$ORIGIN_BACKUP" "$done_dir/backup"
+  rm -rf -- "$done_dir"
+}
+
 activate() {
   NEXT=$1
   check_release "$NEXT"
@@ -109,5 +158,6 @@ activate() {
   start_release "$NEXT" || fail 'RPLab 상태 검사 실패'
   mv -f "$STATE.next" "$STATE"
   trap - EXIT HUP INT TERM
+  finish_origin_restore
   printf '배포 완료: %s (%s)\n' "$NEXT" "$MODE"
 }
