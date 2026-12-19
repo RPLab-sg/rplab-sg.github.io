@@ -1,3 +1,4 @@
+import { Edit, editing, useEditing } from '@/editing';
 import { useRef } from 'react';
 import { useLoaderData } from 'react-router';
 import { SubPage } from '@/components/layout/SubPage';
@@ -20,12 +21,14 @@ export const meta = staticMeta('News');
 
 export default function NewsPage() {
   const { locale, items } = useLoaderData<typeof loader>();
+  const canEdit = useEditing();
   const listTop = useRef<HTMLDivElement>(null);
   const { page, pageCount, goTo, pageItems } = usePagination(items, { scrollTarget: listTop });
   return (
     <SubPage title="News">
+      {editing && <Edit entry="news" label="새 소식 추가" />}
       {items.length > 0 ? (
-        <div ref={listTop}>
+        <div ref={listTop} className={canEdit ? styles.editable : undefined}>
           <div className={styles.head} aria-hidden="true">
             <span>Date</span>
             <span>Category</span>
@@ -59,6 +62,7 @@ export default function NewsPage() {
                     )}
                   </span>
                 </article>
+                {editing && <Edit entry={'news/' + item.slug} label="수정" />}
               </li>
             ))}
           </ul>

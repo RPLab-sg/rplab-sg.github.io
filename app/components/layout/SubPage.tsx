@@ -17,22 +17,36 @@ export function SubPage({ title, children }: { title: string; children: ReactNod
   );
 }
 
+export function HeadingRow({ children, action }: { children: ReactNode; action?: ReactNode }) {
+  if (!action) return children;
+  return (
+    <div className={styles.headingRow}>
+      {children}
+      {action}
+    </div>
+  );
+}
+
 export function SubSection({
   id,
   title,
+  action,
   className,
   children,
 }: {
   id: string;
   title: string;
+  action?: ReactNode;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <section className={className ?? styles.section} aria-labelledby={id}>
-      <h2 id={id} className={styles.sectionHeading}>
-        {title}
-      </h2>
+      <HeadingRow action={action}>
+        <h2 id={id} className={styles.sectionHeading}>
+          {title}
+        </h2>
+      </HeadingRow>
       {children}
     </section>
   );

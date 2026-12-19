@@ -1,9 +1,10 @@
+import { Edit, editing } from '@/editing';
 import { useLoaderData } from 'react-router';
 import { SubPage, SubSection } from '@/components/layout/SubPage';
 import { EmailWithCopy } from '@/components/ui/EmailCopy';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { PillButton } from '@/components/ui/PillButton';
-import { mapEmbedUrl, site } from '@/config/site';
+import { mapEmbedUrl, site, contact } from '@/config/site';
 import { pick, type Localized } from '@/i18n/locale';
 import { staticMeta, withLocale, type LoaderArgs } from '@/lib/route';
 import { ui } from '@/i18n/ui';
@@ -13,18 +14,12 @@ const inquiries: { title: Localized; subtitle: string; body: Localized }[] = [
   {
     title: { ko: '연구실 참여', en: 'Join the Lab' },
     subtitle: 'Join the lab',
-    body: {
-      ko: '로봇, 센서, 융합 설계에 관심 있는 학부 연구생을 기다립니다.\n 간단한 자기소개와 관심 연구 분야를 이메일로 보내 주세요.',
-      en: 'We welcome undergraduate researchers interested in robotics, sensors and integrated design. Send us a short introduction and your research interests by email.',
-    },
+    body: contact.join,
   },
   {
     title: { ko: '산학 협력', en: 'Industry Collaboration' },
     subtitle: 'Industry collaboration',
-    body: {
-      ko: '공동 연구, 기술이전, 교육용 소프트웨어 도입 등 산업체·기관과의 협력을 환영합니다.',
-      en: 'We welcome collaboration with companies and institutions, including joint research, technology transfer and adoption of educational software.',
-    },
+    body: contact.industry,
   },
 ];
 
@@ -72,6 +67,7 @@ export default function ContactPage() {
         </div>
       </SubSection>
 
+      {editing && <Edit entry="settings/contact" label="위치 및 연락처 수정" />}
       <section className={styles.details}>
         <ul className={styles.list}>
           {details.map((d) => (

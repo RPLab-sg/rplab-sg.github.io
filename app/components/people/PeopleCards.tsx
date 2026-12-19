@@ -75,7 +75,7 @@ export function ProfessorCard({ member, locale }: { member: Member; locale: Loca
       <div className={styles.info}>
         <h3 className={styles.name}>
           {pick(member.name, locale)}
-          {locale === 'ko' && (
+          {locale === 'ko' && !!member.name.en?.trim() && (
             <span className={styles.nameEn} lang="en">
               {member.name.en}
             </span>
@@ -85,10 +85,10 @@ export function ProfessorCard({ member, locale }: { member: Member; locale: Loca
         <span className={styles.rule} aria-hidden="true" />
         {member.summary && <p className={styles.summary}>{pick(member.summary, locale)}</p>}
         {member.keywords && (
-          <p className={styles.keywords}>{pick(member.keywords, locale).join('   ·   ')}</p>
+          <p className={styles.keywords}>{pick(member.keywords, locale).join(', ')}</p>
         )}
         <ContactList member={member} locale={locale} />
-        <MemberLinks member={member} locale={locale} />
+        <MemberLinks member={member} locale={locale} hide={member.detail ? [] : ['profile']} />
       </div>
     </article>
   );

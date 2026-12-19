@@ -22,6 +22,9 @@
   line-height: 18px;
   color: var(--md-sys-color-on-surface-variant);
 }
+.identity address:lang(ko) {
+  font-family: var(--font-ko);
+}
 .footer small {
   font-size: 12px;
   line-height: 24px;

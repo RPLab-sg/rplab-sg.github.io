@@ -1,0 +1,47 @@
+{
+  "id": "sensors",
+  "order": 2,
+  "title": "Sensors",
+  "images": [
+    {
+      "src": "/images/research/sensors-vehicle-radar.jpg",
+      "alt": {
+        "ko": "레이더 센서로 주변을 감지하는 자동차 일러스트",
+        "en": "Illustration of a car sensing its surroundings with radar"
+      }
+    },
+    {
+      "src": "/images/research/sensors-smart-radar-system.jpg",
+      "alt": {
+        "ko": "자동차, 드론, 병원, 가정 등 도시 곳곳에 쓰이는 스마트 레이더 시스템 일러스트",
+        "en": "Illustration of a smart radar system used across a city, from cars and drones to hospitals and homes"
+      }
+    }
+  ],
+  "summary": {
+    "ko": "다양한 센서 신호를 처리하고 결합해\n사람과 환경을 인지하는 기술을 연구합니다.",
+    "en": "We study how to process and combine sensor signals\nto perceive people and their surroundings."
+  },
+  "keywords": {
+    "ko": [
+      "레이더 센싱",
+      "신호처리",
+      "사람의 위치와 자세 추적"
+    ],
+    "en": [
+      "Radar Sensing",
+      "Signal Processing",
+      "Human Position & Posture Tracking"
+    ]
+  },
+  "body": {
+    "ko": [
+      "센서는 로봇과 시스템이 주변 환경을 인지하는 출발점입니다. 연구실은 다양한 센서로 물리적 변화를 측정하고, 잡음 속에서 의미 있는 정보를 추출하는 신호처리 기법을 연구합니다.",
+      "서로 다른 센서의 장단점을 보완하도록 신호를 결합해, 사람과 사물의 위치와 움직임, 주변 상황을 더 정확하게 파악하는 방법을 다룹니다."
+    ],
+    "en": [
+      "Sensors are where perception begins for robots and systems. We measure physical change through a range of sensors and develop signal processing methods that extract meaningful information from noise.",
+      "By combining signals so that different sensors make up for each other’s limits, we work toward a more accurate picture of where people and objects are, how they move, and what is happening around them"
+    ]
+  }
+}

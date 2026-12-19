@@ -1,3 +1,4 @@
+import { Edit, editing } from '@/editing';
 import { useRef, useState } from 'react';
 import { useLoaderData } from 'react-router';
 import { SubPage, SubSection } from '@/components/layout/SubPage';
@@ -58,6 +59,7 @@ export default function OutputsPage() {
                     />
                   )}
                   <div className={styles.featureText}>
+                    {editing && <Edit entry={'outputs/' + o.slug} label="수정" />}
                     <p className={styles.tag}>{pick(o.tag, locale)}</p>
                     <h3 className={styles.featureTitle}>{pick(o.title, locale)}</h3>
                     <p className={styles.featureDescription}>{pick(o.description, locale)}</p>
@@ -74,7 +76,11 @@ export default function OutputsPage() {
         </SubSection>
       )}
 
-      <SubSection id="all-heading" title={ui('allOutputs', locale)}>
+      <SubSection
+        id="all-heading"
+        title={ui('allOutputs', locale)}
+        action={editing && <Edit entry="outputs" label="새 성과 추가" />}
+      >
         <div
           ref={listTop}
           className={styles.filters}
@@ -107,6 +113,7 @@ export default function OutputsPage() {
                     <span className={styles.rowSub}>{pick(o.subtitle, locale)}</span>
                   )}
                 </span>
+                {editing && <Edit entry={'outputs/' + o.slug} label="수정" />}
               </li>
             ))}
           </ul>

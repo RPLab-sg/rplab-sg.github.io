@@ -1,3 +1,4 @@
+import { Edit, editing } from '@/editing';
 import { useRef, type CSSProperties } from 'react';
 import type { NewsItem, Output, ResearchAxis } from '@/content/types';
 import { CopiedNote, useCopyEmail } from '@/components/ui/EmailCopy';
@@ -6,7 +7,7 @@ import { LocalizedLink } from '@/components/ui/LocalizedLink';
 import { NewsLink } from '@/components/ui/NewsLink';
 import { Media } from '@/components/ui/Media';
 import { PillButton } from '@/components/ui/PillButton';
-import { site } from '@/config/site';
+import { contact, site } from '@/config/site';
 import { pick, type Locale } from '@/i18n/locale';
 import { newsCategoryLabels } from '@/lib/labels';
 import { ui } from '@/i18n/ui';
@@ -27,20 +28,21 @@ export function ResearchAreas({ axes, locale }: { axes: ResearchAxis[]; locale: 
       title={ui('researchAreas', locale)}
       className={styles.research}
     >
-      <ul className={styles.axes} data-reveal-children>
+      <ul className={styles.axes}>
         {axes.map((axis) => (
-          <li key={axis.id} className={styles.axis}>
-            <div className={styles.axisInner}>
+          <li key={axis.id} id={'area-' + axis.id} className={styles.axis}>
+            <div className={styles.axisTop}>
               {axisIcons[axis.id] && (
                 <span className={styles.axisIcon}>
                   <Icon name={axisIcons[axis.id]!} size={24} />
                 </span>
               )}
-              <h3 className={styles.axisTitle} lang="en">
-                {axis.title}
-              </h3>
-              <p className={styles.axisSummary}>{pick(axis.summary, locale)}</p>
+              {editing && <Edit entry={'settings/' + axis.id} label="수정" scope="homeResearch" />}
             </div>
+            <h3 className={styles.axisTitle} lang="en">
+              {axis.title}
+            </h3>
+            <p className={styles.axisSummary}>{pick(axis.summary, locale)}</p>
           </li>
         ))}
       </ul>
@@ -133,7 +135,6 @@ function NewsMetaLine({ item, locale }: { item: NewsItem; locale: Locale }) {
   return (
     <span className={styles.tileMeta}>
       <span className={styles.tileCat}>{pick(newsCategoryLabels[item.category], locale)}</span>
-      <span aria-hidden="true">·</span>
       <span>{item.publishedAt}</span>
     </span>
   );
@@ -151,7 +152,7 @@ export function LatestNews({
   const [lead, second, third] = items;
   return (
     <HomeSection id="latest-news" title={ui('latestNews', locale)}>
-      <div className={styles.bento} data-reveal-children>
+      <div className={styles.bento}>
         {lead && (
           <article className={`${styles.tile} ${styles.tileLead}`}>
             <Media image={lead.cover} locale={locale} className={styles.leadPhoto} decorative />
@@ -250,18 +251,13 @@ function RadarRings() {
 
 export function JoinBand({ locale }: { locale: Locale }) {
   return (
-    <section
-      id="join"
-      className={`container ${styles.joinWrap}`}
-      aria-labelledby="join-heading"
-      data-reveal-children
-    >
+    <section id="join" className={`container ${styles.joinWrap}`} aria-labelledby="join-heading">
       <div className={styles.join}>
         <RadarRings />
         <h2 id="join-heading" className={styles.joinTitle} lang="en">
           {ui('joinTitle', locale)}
         </h2>
-        <p className={styles.joinBody}>{ui('joinBody', locale)}</p>
+        <p className={styles.joinBody}>{pick(contact.join, locale)}</p>
         <div className={styles.joinActions}>
           <PillButton to={`mailto:${site.email}`}>{ui('getInTouch', locale)}</PillButton>
           <EmailCopy locale={locale} />

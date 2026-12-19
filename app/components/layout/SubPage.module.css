@@ -35,6 +35,20 @@
   flex-direction: column;
   gap: var(--space-6);
 }
+.headingRow {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.headingRow > :first-child {
+  margin-inline-end: auto;
+}
+.headingRow > button {
+  align-self: center;
+  margin: 0;
+}
 .sectionHeading {
   font-family: var(--font-ko);
   font-size: 28px;

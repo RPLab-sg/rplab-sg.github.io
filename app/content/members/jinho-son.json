@@ -13,7 +13,7 @@
   "keywords": {
     "ko": [
       "AI 기반 수술로봇",
-      "산업 로봇·AI 응용",
+      "산업 로봇 및 AI 응용",
       "Ad-hoc 네트워크"
     ],
     "en": [
@@ -108,8 +108,8 @@
           "en": "Present"
         },
         "title": {
-          "ko": "서강대학교 컴퓨터공학과 · 부교수",
-          "en": "Dept. of Computer Science and Engineering, Sogang University · Associate Professor"
+          "ko": "서강대학교 컴퓨터공학과 부교수",
+          "en": "Dept. of Computer Science and Engineering, Sogang University, Associate Professor"
         }
       },
       {
@@ -118,8 +118,8 @@
           "en": "2024.11 – 2025.05"
         },
         "title": {
-          "ko": "(주)인텔로이드 · 부사장",
-          "en": "Inteloid · Vice President"
+          "ko": "(주)인텔로이드 부사장",
+          "en": "Inteloid, Vice President"
         }
       },
       {
@@ -128,8 +128,8 @@
           "en": "2024.05 – 2024.10"
         },
         "title": {
-          "ko": "(주)아크릴 · CSO, 전무",
-          "en": "Acryl · CSO, Executive Vice President"
+          "ko": "(주)아크릴 CSO, 전무",
+          "en": "Acryl, CSO, Executive Vice President"
         },
         "note": {
           "ko": "인공지능 사업화",
@@ -142,8 +142,8 @@
           "en": "2021.03 – 2024.04"
         },
         "title": {
-          "ko": "(주)엔젤로보틱스 · CTO, 이사",
-          "en": "Angel Robotics · CTO, Director"
+          "ko": "(주)엔젤로보틱스 CTO, 이사",
+          "en": "Angel Robotics, CTO, Director"
         },
         "note": {
           "ko": "로봇개발 및 사업화",
@@ -156,8 +156,8 @@
           "en": "2020.04 – 2021.03"
         },
         "title": {
-          "ko": "(주)에스디옵틱스 · 전무",
-          "en": "SD Optics · Executive Vice President"
+          "ko": "(주)에스디옵틱스 전무",
+          "en": "SD Optics, Executive Vice President"
         },
         "note": {
           "ko": "신사업개발",
@@ -170,8 +170,8 @@
           "en": "2017.07 – 2020.02"
         },
         "title": {
-          "ko": "LG전자 로봇선행연구소 · 소장(상무)",
-          "en": "Robot Advanced Research Lab, LG Electronics · Head (VP)"
+          "ko": "LG전자 로봇선행연구소 소장(상무)",
+          "en": "Robot Advanced Research Lab, LG Electronics, Head (VP)"
         },
         "note": {
           "ko": "로봇 연구개발",
@@ -184,8 +184,8 @@
           "en": "2016.01 – 2017.06"
         },
         "title": {
-          "ko": "LG전자 인텔리전스연구소 · 소장(상무)",
-          "en": "Intelligence Research Lab, LG Electronics · Head (VP)"
+          "ko": "LG전자 인텔리전스연구소 소장(상무)",
+          "en": "Intelligence Research Lab, LG Electronics, Head (VP)"
         },
         "note": {
           "ko": "인공지능 선행연구개발",
@@ -198,8 +198,8 @@
           "en": "2011.01 – 2015.12"
         },
         "title": {
-          "ko": "LG전자기술원 미래IT융합연구소 · 소장(상무)",
-          "en": "Future IT Convergence Lab, LG Electronics Advanced Research Institute · Head (VP)"
+          "ko": "LG전자기술원 미래IT융합연구소 소장(상무)",
+          "en": "Future IT Convergence Lab, LG Electronics Advanced Research Institute, Head (VP)"
         },
         "note": {
           "ko": "인공지능 선행연구개발",
@@ -226,8 +226,8 @@
           "en": "2001.01 – 2009.12"
         },
         "title": {
-          "ko": "LG전자기술원 PAN그룹 · 수석연구원",
-          "en": "PAN Group, LG Electronics Advanced Research Institute · Principal Research Engineer"
+          "ko": "LG전자기술원 PAN그룹 수석연구원",
+          "en": "PAN Group, LG Electronics Advanced Research Institute, Principal Research Engineer"
         }
       },
       {
@@ -236,8 +236,8 @@
           "en": "1999.01 – 2000.12"
         },
         "title": {
-          "ko": "LG정보통신 차세대통신연구소 · 책임연구원",
-          "en": "Next-Generation Telecom Lab, LG Information & Communications · Senior Research Engineer"
+          "ko": "LG정보통신 차세대통신연구소 책임연구원",
+          "en": "Next-Generation Telecom Lab, LG Information & Communications, Senior Research Engineer"
         },
         "note": {
           "ko": "기지국 장비 소프트웨어 개발",
@@ -250,8 +250,8 @@
           "en": "1993.01 – 1998.12"
         },
         "title": {
-          "ko": "LG정밀 통신연구소 · 선임연구원",
-          "en": "Telecom Research Lab, LG Precision · Research Engineer"
+          "ko": "LG정밀 통신연구소 선임연구원",
+          "en": "Telecom Research Lab, LG Precision, Research Engineer"
         },
         "note": {
           "ko": "통신장비(무전기) 개발",
@@ -266,7 +266,7 @@
           "en": "1999 – 2004"
         },
         "title": {
-          "ko": "성균관대학교 전기전자및컴퓨터공학과 · 박사",
+          "ko": "성균관대학교 전기전자및컴퓨터공학과 박사",
           "en": "Ph.D., Electrical and Computer Engineering, Sungkyunkwan University"
         },
         "note": {
@@ -280,7 +280,7 @@
           "en": "1991 – 1993"
         },
         "title": {
-          "ko": "성균관대학교 기계공학과 · 석사",
+          "ko": "성균관대학교 기계공학과 석사",
           "en": "M.S., Mechanical Engineering, Sungkyunkwan University"
         },
         "note": {
@@ -294,7 +294,7 @@
           "en": "1987 – 1991"
         },
         "title": {
-          "ko": "성균관대학교 기계설계학과 · 학사",
+          "ko": "성균관대학교 기계설계학과 학사",
           "en": "B.S., Mechanical Design, Sungkyunkwan University"
         },
         "note": {
@@ -310,12 +310,12 @@
           "en": "2026"
         },
         "title": {
-          "ko": "(주)코넥티브 · 자문 교수",
-          "en": "Connecteve · Advisory Professor"
+          "ko": "(주)코넥티브 자문 교수",
+          "en": "Connecteve, Advisory Professor"
         },
         "note": {
-          "ko": "AI 기반 정형외과 수술로봇 · CONNECTEVE PRESS DAY 2026 폐회사 (2026.03.26)",
-          "en": "AI-driven orthopedic surgical robotics · Closing remarks at CONNECTEVE PRESS DAY 2026 (Mar 26, 2026)"
+          "ko": "AI 기반 정형외과 수술로봇, CONNECTEVE PRESS DAY 2026 폐회사 (2026.03.26)",
+          "en": "AI-driven orthopedic surgical robotics, closing remarks at CONNECTEVE PRESS DAY 2026 (Mar 26, 2026)"
         }
       },
       {
@@ -324,12 +324,12 @@
           "en": "2025.10"
         },
         "title": {
-          "ko": "2025 서초 AI·로봇 공공서비스 공모전 대상 (서초구청장상)",
-          "en": "Grand Prize, 2025 Seocho AI·Robot Public Service Contest (Seocho District Mayor's Award)"
+          "ko": "2025 서초 AI 및 로봇 공공서비스 공모전 대상 (서초구청장상)",
+          "en": "Grand Prize, 2025 Seocho AI and Robot Public Service Contest (Seocho District Mayor's Award)"
         },
         "note": {
-          "ko": "지도팀 서강로보틱스 · 서초구, 현대차 로봇팀과 단계적 실증·현장 구현 협업 추진",
-          "en": "Advised team Sogang Robotics · staged field pilots planned with Seocho-gu and Hyundai Motor's robotics team"
+          "ko": "지도팀 서강로보틱스가 서초구 및 현대차 로봇팀과 단계적 실증 및 현장 구현 협업 추진",
+          "en": "Sogang Robotics, advised by the lab, plans staged field pilots with Seocho-gu and Hyundai Motor's robotics team"
         }
       },
       {

@@ -9,7 +9,7 @@ export const newsCategoryLabels: Record<NewsCategory, Localized> = {
 };
 
 export const outputTypeLabels: Record<OutputType, Localized> = {
-  'tech-transfer': { ko: '기술이전·특허', en: 'Tech Transfer & Patents' },
+  'tech-transfer': { ko: '기술이전 및 특허', en: 'Tech Transfer & Patents' },
   collaboration: { ko: '산학 협력', en: 'Industry Collaboration' },
   startup: { ko: '창업지원', en: 'Startup Support' },
   paper: { ko: '논문지도', en: 'Paper Advising' },

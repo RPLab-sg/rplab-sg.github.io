@@ -1,3 +1,4 @@
+import { Edit, editing } from '@/editing';
 import { useEffect, useMemo, useState } from 'react';
 import { useLoaderData } from 'react-router';
 import { SubPage } from '@/components/layout/SubPage';
@@ -41,7 +42,7 @@ export default function ResearchPage() {
   const { locale, axes } = useLoaderData<typeof loader>();
   const ids = useMemo(() => axes.map((a) => a.id), [axes]);
   const active = useActiveSection(ids);
-  const [roboticsPhotoIndex, setRoboticsPhotoIndex] = useState(0);
+  const [indices, setIndices] = useState<Record<string, number>>({});
   useRevealOnScroll(locale);
 
   return (
@@ -68,55 +69,74 @@ export default function ResearchPage() {
         </nav>
 
         <div className={styles.axes}>
-          {axes.map((axis) => (
-            <section
-              key={axis.id}
-              id={axis.id}
-              className={styles.axis}
-              data-reveal-children
-              aria-labelledby={`${axis.id}-heading`}
-            >
-              <p className={styles.overline}>
-                {ui('researchAxis', locale)} {axis.order}
-              </p>
-              <h2 id={`${axis.id}-heading`} className={styles.title} lang="en">
-                {axis.title}
-              </h2>
-              <ChipList items={pick(axis.keywords, locale)} size="sm" />
-              <figure className={styles.media}>
-                {axis.images && axis.images.length > 1 ? (
-                  <PhotoCarousel
-                    images={axis.images}
-                    locale={locale}
-                    onIndexChange={axis.id === 'robotics' ? setRoboticsPhotoIndex : undefined}
-                  />
-                ) : (
-                  <Media
-                    image={axis.images?.[0] ?? axis.image}
-                    locale={locale}
-                    className={styles.photo}
-                  />
+          {axes.map((axis) => {
+            const selected = indices[axis.id] ?? 0;
+            const photo = axis.images?.[selected];
+            return (
+              <section
+                key={axis.id}
+                id={axis.id}
+                className={styles.axis}
+                data-reveal-children
+                aria-labelledby={`${axis.id}-heading`}
+              >
+                <p className={styles.overline}>
+                  {ui('researchAxis', locale)} {axis.order}
+                </p>
+                <h2 id={`${axis.id}-heading`} className={styles.title} lang="en">
+                  {axis.title}
+                </h2>
+                <ChipList items={pick(axis.keywords, locale)} size="sm" />
+                <figure className={styles.media}>
+                  {axis.images && axis.images.length > 1 ? (
+                    <PhotoCarousel
+                      images={axis.images}
+                      locale={locale}
+                      onIndexChange={(index) =>
+                        setIndices((prev) => ({ ...prev, [axis.id]: index }))
+                      }
+                    />
+                  ) : (
+                    <Media
+                      image={axis.images?.[0] ?? axis.image}
+                      locale={locale}
+                      className={styles.photo}
+                    />
+                  )}
+                  {photo?.href && (
+                    <figcaption className={styles.mediaCaption}>
+                      <a
+                        href={photo.href}
+                        target={photo.newTab ? '_blank' : undefined}
+                        rel="noopener noreferrer"
+                      >
+                        {photo.label || photo.href}
+                      </a>
+                    </figcaption>
+                  )}
+                </figure>
+                {editing && (
+                  <div className="studio-gallery-actions">
+                    <Edit
+                      entry={'settings/' + axis.id}
+                      index={selected}
+                      label="사진 및 연구 수정"
+                    />
+                    <Edit
+                      entry={'settings/' + axis.id}
+                      index={axis.images?.length ?? 0}
+                      label="사진 추가"
+                    />
+                  </div>
                 )}
-                {axis.id === 'robotics' && roboticsPhotoIndex === 1 && (
-                  <figcaption className={styles.mediaCaption}>
-                    <a
-                      href="https://www.lg.co.kr/media/release/9888"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      lang="ko"
-                    >
-                      LG전자, 'LG 클로이 로봇’ 개발자 ‘오픈 이노베이션'
-                    </a>
-                  </figcaption>
-                )}
-              </figure>
-              <div className={styles.body}>
-                {pick(axis.body, locale).map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </section>
-          ))}
+                <div className={styles.body}>
+                  {pick(axis.body, locale).map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       </div>
     </SubPage>

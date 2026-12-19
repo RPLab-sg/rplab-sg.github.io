@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   isRouteErrorResponse,
   Links,
@@ -11,7 +11,7 @@ import {
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Splash } from '@/components/layout/Splash';
 import { SubPage } from '@/components/layout/SubPage';
-import { getLocaleFromPath, localizePath } from '@/i18n/locale';
+import { getLocaleFromPath, localizePath, stripLocale } from '@/i18n/locale';
 import { useLocale } from '@/i18n/useLocale';
 import { ui } from '@/i18n/ui';
 import '@/styles/global.css';
@@ -30,7 +30,9 @@ export function links() {
 }
 
 export function Layout({ children }: { children: ReactNode }) {
-  const locale = getLocaleFromPath(useLocation().pathname);
+  const { pathname } = useLocation();
+  const locale = getLocaleFromPath(pathname);
+  const [showSplash] = useState(() => stripLocale(pathname) !== '/');
   return (
     <html lang={locale}>
       <head>
@@ -40,7 +42,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Links />
       </head>
       <body>
-        <Splash />
+        {showSplash && <Splash />}
         <a className="skip-link" href="#main-content">
           {ui('skipLink', locale)}
         </a>

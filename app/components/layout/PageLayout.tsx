@@ -11,7 +11,7 @@ export function PageLayout({ locale, children }: { locale: Locale; children: Rea
       <main id="main-content" className={styles.main} tabIndex={-1}>
         {children}
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </div>
   );
 }

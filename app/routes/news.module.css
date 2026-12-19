@@ -1,3 +1,17 @@
+.editable {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: 18px;
+}
+.editable > ul,
+.editable > ul > li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.editable > nav {
+  grid-column: 1 / -1;
+}
 .head,
 .row {
   display: grid;

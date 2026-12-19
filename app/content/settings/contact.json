@@ -1,0 +1,17 @@
+{
+  "email": "jinhoson@sogang.ac.kr",
+  "phone": "02-705-8497",
+  "street": "서울특별시 마포구 백범로 35",
+  "building": "서강대학교 김대건관 226호",
+  "addressEn": "K226, Kim Dae-gun Hall, Sogang University\n35 Baekbeom-ro, Mapo-gu, Seoul 04107, Korea",
+  "mapKo": "서강대학교 김대건관",
+  "mapEn": "Kim Dae-gun Hall, Sogang University, Seoul",
+  "join": {
+    "ko": "로봇, 센서, 융합 설계에 관심 있는 학부 연구생을 기다립니다.\n 간단한 자기소개와 관심 연구 분야를 이메일로 보내 주세요.",
+    "en": "We welcome undergraduate researchers\ninterested in robots, sensors and integrated design."
+  },
+  "industry": {
+    "ko": "공동 연구, 기술이전, 교육용 소프트웨어 도입 등 산업체 및 기관과의 협력을 환영합니다.",
+    "en": "We welcome collaboration with companies and institutions, including joint research, technology transfer and adoption of educational software."
+  }
+}

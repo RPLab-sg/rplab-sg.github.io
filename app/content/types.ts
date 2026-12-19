@@ -4,6 +4,9 @@ export type PublishStatus = 'draft' | 'published';
 
 export interface ImageRef {
   src: string;
+  label?: string;
+  href?: string;
+  newTab?: boolean;
   alt: Localized;
 }
 
@@ -79,8 +82,8 @@ export interface NewsItem {
   category: NewsCategory;
   title: Localized;
   detail?: Localized;
-  summary: Localized;
-  body: Localized<string[]>;
+  summary?: Localized;
+  body?: Localized<string[]>;
   cover?: ImageRef;
   href?: string;
 }

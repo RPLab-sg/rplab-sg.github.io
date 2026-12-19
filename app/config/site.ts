@@ -1,6 +1,16 @@
+import { settings } from '@/documents';
 import type { Locale, Localized } from '@/i18n/locale';
 import { pick } from '@/i18n/locale';
 
+export const contact = settings('contact');
+const address = {
+  ko: contact.street + '\n' + contact.building,
+  en: contact.addressEn?.trim() ?? '',
+};
+const addressOneLine = {
+  ko: address.ko.replaceAll('\n', ' '),
+  en: address.en.replaceAll('\n', ', '),
+};
 export const site = {
   name: 'RPLab',
   fullName: 'Robot Platform Laboratory',
@@ -8,22 +18,11 @@ export const site = {
     ko: '로봇, 센서, 융합 설계를 연구하는 서강대학교 컴퓨터공학과 RPLab입니다.',
     en: 'RPLab at Sogang University researches robotics, sensors and integrated design.',
   } satisfies Localized,
-  email: 'jinhoson@sogang.ac.kr',
-  phone: '02-705-8497',
-  address: {
-    ko: '서울특별시 마포구 백범로 35\n서강대학교 김대건관 226호',
-    en: 'K226, Kim Dae-gun Hall, Sogang University\n35 Baekbeom-ro, Mapo-gu, Seoul 04107, Korea',
-  } satisfies Localized,
-  addressOneLine: {
-    ko: '서울특별시 마포구 백범로 35 서강대학교 김대건관 226호',
-    en: 'Office K226 · Kim Dae-gun Hall, Sogang University, Seoul',
-  } satisfies Localized,
-  footerAddress:
-    'K226, Kim Dae-gun Hall, Sogang University, 35 Baekbeom-ro, Mapo-gu, Seoul 04107, Korea',
-  mapQuery: {
-    ko: '서강대학교 김대건관',
-    en: 'Kim Dae-gun Hall, Sogang University, Seoul',
-  } satisfies Localized,
+  email: contact.email,
+  phone: contact.phone,
+  address,
+  addressOneLine,
+  mapQuery: { ko: contact.mapKo, en: contact.mapEn ?? '' },
 } as const;
 
 export function mapEmbedUrl(locale: Locale): string {
@@ -37,7 +36,7 @@ export function mapEmbedUrl(locale: Locale): string {
 }
 
 export function pageMeta(title: string | undefined, locale: Locale) {
-  const pageTitle = title ? `${title} | ${site.name}` : `${site.name} · ${site.fullName}`;
+  const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.fullName}`;
   const description = pick(site.description, locale);
   return [
     { title: pageTitle },

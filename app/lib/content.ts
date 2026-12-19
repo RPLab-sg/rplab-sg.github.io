@@ -1,3 +1,4 @@
+import { collection } from '@/documents';
 import {
   departmentSchema,
   memberSchema,
@@ -21,18 +22,8 @@ function entries<T>(files: Record<string, unknown>, schema: Parameters<typeof pa
 }
 
 const byslug = (list: Affiliation[]) => new Map(list.map((a) => [a.slug, a.name]));
-const schools = byslug(
-  entries<Affiliation>(
-    import.meta.glob('../content/schools/*.json', { eager: true, import: 'default' }),
-    schoolSchema,
-  ),
-);
-const departments = byslug(
-  entries<Affiliation>(
-    import.meta.glob('../content/departments/*.json', { eager: true, import: 'default' }),
-    departmentSchema,
-  ),
-);
+const schools = byslug(entries<Affiliation>(collection('schools'), schoolSchema));
+const departments = byslug(entries<Affiliation>(collection('departments'), departmentSchema));
 
 type RawMember = Omit<Member, 'school' | 'education'> & {
   school?: string;
@@ -43,25 +34,21 @@ function resolve(value: string | undefined, names: Map<string, Localized>) {
   return value === undefined ? undefined : names.get(value);
 }
 
-const members = entries<RawMember>(
-  import.meta.glob('../content/members/*.json', { eager: true, import: 'default' }),
-  memberSchema,
-).map(({ school, education, ...m }): Member => {
-  const resolved = { school: resolve(school, schools), education: resolve(education, departments) };
-  return {
-    ...m,
-    ...(resolved.school && { school: resolved.school }),
-    ...(resolved.education && { education: resolved.education }),
-  };
-});
-const news = entries<NewsItem>(
-  import.meta.glob('../content/news/*.json', { eager: true, import: 'default' }),
-  newsSchema,
+const members = entries<RawMember>(collection('members'), memberSchema).map(
+  ({ school, education, ...m }): Member => {
+    const resolved = {
+      school: resolve(school, schools),
+      education: resolve(education, departments),
+    };
+    return {
+      ...m,
+      ...(resolved.school && { school: resolved.school }),
+      ...(resolved.education && { education: resolved.education }),
+    };
+  },
 );
-const outputs = entries<Output>(
-  import.meta.glob('../content/outputs/*.json', { eager: true, import: 'default' }),
-  outputSchema,
-);
+const news = entries<NewsItem>(collection('news'), newsSchema);
+const outputs = entries<Output>(collection('outputs'), outputSchema);
 
 const bySeniority = (a: Member, b: Member) =>
   (a.joined ?? Infinity) - (b.joined ?? Infinity) || a.name.ko.localeCompare(b.name.ko, 'ko');

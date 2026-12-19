@@ -3,13 +3,14 @@ export type Locale = (typeof locales)[number];
 
 export interface Localized<T = string> {
   ko: T;
-  en: T;
+  en?: T;
 }
 
 export function pick<T>(value: Localized<T>, locale: Locale): T {
-  const picked = value[locale];
+  const picked = value[locale] ?? value.ko;
   if (typeof picked === 'string' && picked.trim() === '') return value.ko;
-  if (Array.isArray(picked) && picked.length === 0) return value.ko;
+  if (Array.isArray(picked) && picked.every((item) => typeof item === 'string' && !item.trim()))
+    return value.ko;
   return picked;
 }
 

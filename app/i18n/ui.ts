@@ -11,7 +11,7 @@ const strings = {
   previousSlide: { ko: '이전 프로젝트', en: 'Previous project' },
   nextSlide: { ko: '다음 프로젝트', en: 'Next project' },
   latestNews: { ko: 'Latest News & Research', en: 'Latest News & Research' },
-  awardsCaption: { ko: '공모전·경진대회 대상', en: 'Grand Prizes in competitions' },
+  awardsCaption: { ko: '공모전 및 경진대회 대상', en: 'Grand Prizes in competitions' },
   viewAllNews: { ko: '전체 소식 보기 →', en: 'View all news →' },
   viewAllOutputs: { ko: '전체 성과 보기 →', en: 'View all outputs →' },
   researchDetail: { ko: '연구 자세히 보기 →', en: 'See in detail →' },

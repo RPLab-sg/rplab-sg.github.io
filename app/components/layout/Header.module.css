@@ -1,6 +1,6 @@
 .header {
   position: sticky;
-  top: 0;
+  top: var(--studio-bar-height, 0px);
   z-index: 50;
   background: rgb(250 248 255 / 92%);
   backdrop-filter: saturate(1.4) blur(12px);

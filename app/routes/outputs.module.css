@@ -61,6 +61,13 @@
   padding-block: var(--space-6);
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
+.row > button {
+  grid-column: -1;
+  grid-row: 1;
+  align-self: center;
+  margin: 0 0 0 var(--space-4);
+  white-space: nowrap;
+}
 .year {
   font-family: var(--font-en);
   font-size: 14px;
@@ -102,6 +109,9 @@
   .featureImage,
   .featureText {
     grid-column: 1 / -1;
+  }
+  .row > button {
+    grid-row: 1 / span 3;
   }
   .row {
     grid-template-columns: 1fr;

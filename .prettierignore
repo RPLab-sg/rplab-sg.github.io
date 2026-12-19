@@ -5,6 +5,7 @@ dist/
 package-lock.json
 
 app/content/members/
+app/content/settings/
 app/content/news/
 app/content/outputs/
 app/content/schools/

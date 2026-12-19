@@ -57,6 +57,7 @@ export const memberSchema = z
       .string()
       .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, '소속 학과를 목록에서 다시 선택하세요')
       .optional(),
+    position: localized.optional(),
     summary: localized.optional(),
     keywords: localizedList.optional(),
     email: email.optional(),
@@ -115,7 +116,7 @@ export const memberSchema = z
   .transform(({ id, ...m }) => ({
     ...m,
     id: id ?? m.slug,
-    position: memberPositions[m.role],
+    position: m.position ?? memberPositions[m.role],
   }));
 
 export const newsSchema = z
@@ -129,8 +130,8 @@ export const newsSchema = z
     category: z.enum(['award', 'research', 'event', 'notice']),
     title: localized,
     detail: localized.optional(),
-    summary: localized,
-    body: localizedList,
+    summary: localized.optional(),
+    body: localizedList.optional(),
     cover: image.optional(),
     href: href.optional(),
   })
@@ -155,10 +156,8 @@ export const outputSchema = z
   })
   .transform(({ id, ...o }) => ({ ...o, id: id ?? o.slug }));
 
-const bothLanguages = z.object({ ko: required, en: required });
-
-export const schoolSchema = z.object({ slug, name: bothLanguages });
-export const departmentSchema = z.object({ slug, name: bothLanguages });
+export const schoolSchema = z.object({ slug, name: localized });
+export const departmentSchema = z.object({ slug, name: localized });
 
 export const contentSchemas = {
   schools: schoolSchema,

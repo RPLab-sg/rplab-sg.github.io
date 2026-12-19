@@ -1,0 +1,47 @@
+{
+  "id": "integrated-design",
+  "order": 3,
+  "title": "Integrated Design",
+  "images": [
+    {
+      "src": "/images/research/integrated-design-hanwha-robotics.jpg",
+      "alt": {
+        "ko": "한화로보틱스 방문 단체 사진",
+        "en": "Group photo during a visit to Hanwha Robotics"
+      }
+    },
+    {
+      "src": "/images/research/integrated-design-angel-robotics-listing.jpg",
+      "alt": {
+        "ko": "2024년 3월 26일 엔젤로보틱스 코스닥 상장식",
+        "en": "Angel Robotics KOSDAQ listing ceremony on March 26, 2024"
+      }
+    }
+  ],
+  "summary": {
+    "ko": "로봇, 센서, 소프트웨어를 하나의 시스템으로 통합하고\n실제 환경에서 검증하는 설계 방법을 연구합니다.",
+    "en": "We study how to integrate robots, sensors and software\ninto one system and validate it in real environments."
+  },
+  "keywords": {
+    "ko": [
+      "캡스톤디자인",
+      "프로토타이핑",
+      "시스템 통합"
+    ],
+    "en": [
+      "Capstone Design",
+      "Prototyping",
+      "System Integration"
+    ]
+  },
+  "body": {
+    "ko": [
+      "개별 기술이 뛰어나도 하나의 시스템으로 묶였을 때 제대로 작동하는 것은 별개의 문제입니다. 연구실은 로봇과 센서, 소프트웨어를 함께 설계하고 통합하는 방법을 연구하며, 시제품을 실제 환경에서 검증해 설계로 다시 반영합니다.",
+      "캡스톤디자인과목과 연계해 학부생이 연구실의 문제를 함께 정의하고 시스템을 만들도록 지원하며, 그 결과는 공모전 수상 등 외부 성과로 이어지고 있습니다."
+    ],
+    "en": [
+      "Strong individual components do not guarantee a system that works as a whole. We study how to co-design and integrate robots, sensors and software, and validate prototypes in real environments to feed results back into the design.",
+      "This work connects with Capstone Design. Undergraduates help define the lab’s problems and build systems with us, and their results have led to outcomes such as competition awards."
+    ]
+  }
+}

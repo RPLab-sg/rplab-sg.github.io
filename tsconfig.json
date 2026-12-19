@@ -1,5 +1,12 @@
 {
-  "include": ["app/**/*", "vite.config.ts", "react-router.config.ts", ".react-router/types/**/*"],
+  "include": [
+    "app/**/*",
+    "server/**/*",
+    "studio/**/*",
+    "vite.config.ts",
+    "react-router.config.ts",
+    ".react-router/types/**/*"
+  ],
   "compilerOptions": {
     "target": "ES2023",
     "lib": ["DOM", "DOM.Iterable", "ES2023"],

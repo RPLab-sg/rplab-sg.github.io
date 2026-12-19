@@ -12,12 +12,12 @@
     "en": "Educational radar SDK software"
   },
   "tag": {
-    "ko": "레이더 교육 · 산학 협력",
-    "en": "Radar Education · Industry Collaboration"
+    "ko": "레이더 교육 및 산학 협력",
+    "en": "Radar Education and Industry Collaboration"
   },
   "shortTag": {
-    "ko": "Radar · Education",
-    "en": "Radar · Education"
+    "ko": "Radar Education",
+    "en": "Radar Education"
   },
   "description": {
     "ko": "레이더 신호처리를 직접 익히고 응용을 만들어 볼 수 있는 교육용 레이더 SDK 소프트웨어입니다.",

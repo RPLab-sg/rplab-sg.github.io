@@ -79,7 +79,7 @@ content:
       default: { sort: joined, order: asc }
     fields:
       - name: slug
-        label: 영문 이름
+        label: 프로필 주소 ID
         type: string
         required: true
         description: '프로필 주소와 파일 이름에 쓰입니다. 예: gildong-hong'
@@ -326,7 +326,7 @@ content:
         required: true
         fields:
           - { name: ko, label: 한국어, type: string, required: true }
-          - { name: en, label: English, type: string, required: true }
+          - { name: en, label: English, type: string, description: 비우면 한국어로 표시됩니다. }
 
   - name: departments
     label: 학과
@@ -351,4 +351,4 @@ content:
         required: true
         fields:
           - { name: ko, label: 한국어, type: string, required: true }
-          - { name: en, label: English, type: string, required: true }
+          - { name: en, label: English, type: string, description: 비우면 한국어로 표시됩니다. }

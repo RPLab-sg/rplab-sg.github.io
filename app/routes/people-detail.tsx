@@ -1,5 +1,7 @@
+import { Edit, editing } from '@/editing';
 import type { ReactNode } from 'react';
 import { data, useLoaderData, type MetaFunction } from 'react-router';
+import { HeadingRow } from '@/components/layout/SubPage';
 import { ContactList, MemberLinks } from '@/components/people/PeopleCards';
 import cardStyles from '@/components/people/PeopleCards.module.css';
 import { LocalizedLink } from '@/components/ui/LocalizedLink';
@@ -84,12 +86,20 @@ export default function PeopleDetailPage() {
           />
         </div>
         <div className={styles.identity}>
-          <p className={styles.overline} lang="en">
-            Professor
-          </p>
+          <HeadingRow
+            action={
+              editing && (
+                <Edit entry={'members/' + member.slug} label="교수 이력 수정" scope="profile" />
+              )
+            }
+          >
+            <p className={styles.overline} lang="en">
+              Professor
+            </p>
+          </HeadingRow>
           <h1 className={styles.name}>
             {pick(member.name, locale)}
-            {locale === 'ko' && (
+            {locale === 'ko' && !!member.name.en?.trim() && (
               <span className={styles.nameEn} lang="en">
                 {member.name.en}
               </span>
