@@ -1,7 +1,7 @@
 #!/bin/bash
 set -Eeuo pipefail
 umask 077
-readonly RPLAB_DATA=/srv/cnu/rplab-data
+readonly RPLAB_DATA=/srv/rplab/data
 readonly ENV_FILE=$RPLAB_DATA/studio.env
 readonly RELEASES=$RPLAB_DATA/releases
 readonly NETWORK=rplab-proxy-network
