@@ -26,6 +26,14 @@
         "ko": "LG CLOi 로봇 라인업: 홈, 청소, 안내, 포터 로봇과 에어스타",
         "en": "LG CLOi robot lineup: home, cleaning, guide and porter robots and Airstar"
       }
+    },
+    {
+      "alt": {
+        "ko": "test",
+        "en": ""
+      },
+      "newTab": true,
+      "src": "/images/uploads/b37a146e78502d96d761795ff8d363bba177b8aac58e381f34f9dfd99c306932.webp"
     }
   ],
   "summary": {
