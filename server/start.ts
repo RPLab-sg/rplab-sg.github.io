@@ -23,7 +23,8 @@ const app = server({
   email: env.STUDIO_EMAIL ?? '',
   hash: env.STUDIO_HASH ?? '',
 });
-await app.listen({ host: '127.0.0.1', port });
+const host = env.STUDIO_CONTAINER === '1' ? '0.0.0.0' : '127.0.0.1';
+await app.listen({ host, port });
 console.log(
   live ? 'GitHub main 게시 활성화' : '로컬 샌드박스 (GitHub 쓰기 없음)',
   origin.startsWith('https://') ? origin : origin + entry,

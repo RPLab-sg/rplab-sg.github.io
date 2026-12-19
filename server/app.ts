@@ -81,6 +81,7 @@ export function server({ db, store, origin, entry, email, hash, live }: Config) 
     if (req.headers.host !== url.host) throw new Failure('잘못된 호스트', 403);
     if (req.method === 'POST' && (req.headers.origin !== origin || req.headers['x-studio'] !== '1'))
       throw new Failure('잘못된 요청', 403);
+    if (req.routeOptions.url === '/healthz') return;
     if ([entry, entry + '/login.js', entry + '/hero.webp'].includes(req.routeOptions.url ?? ''))
       return;
     if ((sessions.get(session(req.headers.cookie)) ?? 0) <= Date.now())
@@ -104,6 +105,7 @@ export function server({ db, store, origin, entry, email, hash, live }: Config) 
               : '입력값을 확인하세요.',
     });
   });
+  app.get('/healthz', async () => 'ok');
   app.get(entry + '/hero.webp', async (_, reply) =>
     reply.type('image/webp').send(readFileSync('public/images/home/hero-robot.webp')),
   );

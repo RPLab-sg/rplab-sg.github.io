@@ -4,32 +4,25 @@ DIR=$(cd -- "$(dirname -- "$0")" && pwd -P)
 # shellcheck source=scripts/server/common.sh
 source "$DIR/server/common.sh"
 
-if [[ ${1:-} == --help ]]; then
-  echo 'sudo ./scripts/deploy.sh [main|develop]  (기본 main, develop은 테스트 모드 전용)'
-  exit 0
-fi
 branch=${1:-main}
-[[ $# -le 1 && ( $branch == main || $branch == develop ) ]] || fail '사용법: deploy.sh [main|develop]'
-require_host
+[[ $# -le 1 && ( $branch == main || $branch == develop ) ]] || fail '사용법: ./scripts/deploy.sh [main|develop]'
+lock_project
 read_config
 [[ $branch == main || $MODE == local ]] || fail '운영 모드는 main만 배포할 수 있습니다.'
 
-stage=$(mktemp -d "$RELEASES/.build-XXXXXXXX")
+stage=$(mktemp -d "$RPLAB_DATA/build.XXXXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
-chown rplab-build:rplab-build "$stage"
-printf '%s 다운로드 및 빌드\n' "$branch"
-systemd-run --quiet --wait --collect --pipe --unit="rplab-build-$$" \
-  -p User=rplab-build -p Group=rplab-build -p NoNewPrivileges=yes \
-  -p ProtectSystem=strict -p ProtectHome=yes -p PrivateTmp=yes \
-  -p "ReadWritePaths=$stage" -p "WorkingDirectory=$stage" -p RuntimeMaxSec=1800 \
-  /opt/rplab/bin/server/build.sh "$branch"
-
-chown -hR root:root "$stage"
-[[ -f $stage/REVISION && ! -L $stage/REVISION ]] || fail '커밋 정보가 없습니다.'
-sha=$(cat "$stage/REVISION")
-[[ $sha =~ ^[0-9a-f]{40}$ ]] || fail '잘못된 커밋 정보입니다.'
-chmod -R u=rwX,go=rX "$stage"
-release="$RELEASES/$branch-$sha-${stage##*-}"
-mv -T -- "$stage" "$release"
+(umask 022; GIT_TERMINAL_PROMPT=0 git clone --quiet --depth=1 --single-branch --no-tags --branch "$branch" \
+  https://github.com/RPLab-sg/rplab-sg.github.io.git "$stage")
+sha=$(git -C "$stage" rev-parse --verify HEAD)
+release="$branch-$sha-${stage##*.}"
+[[ -f $stage/Dockerfile && -s $stage/docker-compose.yml && -s $stage/nginx/internal.conf ]] ||
+  fail '이 브랜치에 Docker 배포 구성이 없습니다.'
+docker build --label "org.opencontainers.image.revision=$sha" -t "rplab-studio:$release" "$stage"
+mkdir -p "$RELEASES/$release/nginx"
+install -m 0600 "$stage"/docker-compose{,.publish}.yml "$RELEASES/$release/"
+install -m 0644 "$stage/nginx/internal.conf" "$RELEASES/$release/nginx/internal.conf"
+compose "$release" pull --policy missing nginx
+rm -rf -- "$stage"
 trap - EXIT
 activate "$release"

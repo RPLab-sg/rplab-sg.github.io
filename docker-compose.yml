@@ -1,0 +1,84 @@
+name: rplab
+
+x-runtime: &runtime
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ['/tmp:rw,noexec,nosuid,size=32m']
+  logging:
+    driver: json-file
+    options:
+      max-size: '10m'
+      max-file: '3'
+
+services:
+  studio:
+    <<: *runtime
+    image: ${RPLAB_IMAGE:?}
+    pull_policy: never
+    user: '${RPLAB_UID:?}:${RPLAB_GID:?}'
+    init: true
+    mem_limit: 512m
+    environment:
+      STUDIO_CONTAINER: '1'
+      STUDIO_PORT: '4180'
+      STUDIO_ORIGIN: https://${RPLAB_DOMAIN:?}
+      STUDIO_PUBLISH: local
+    volumes:
+      - type: bind
+        source: ${RPLAB_DATA:?}/storage
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${RPLAB_DATA:?}/studio.env
+        target: /run/secrets/studio.env
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [app]
+    healthcheck:
+      test: ['CMD', 'node', '--env-file=/run/secrets/studio.env', 'server/health.ts']
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  nginx:
+    <<: *runtime
+    image: nginx:1.31.11-alpine
+    user: nginx
+    entrypoint: [nginx, -g, 'daemon off;']
+    mem_limit: 64m
+    environment:
+      RPLAB_DOMAIN: ${RPLAB_DOMAIN:?}
+    volumes:
+      - type: bind
+        source: ./nginx/internal.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      studio:
+        condition: service_healthy
+    networks:
+      app: {}
+      proxy:
+        aliases: [rplab-internal-nginx]
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          wget -qO- --header="Host: $$RPLAB_DOMAIN" http://127.0.0.1:8080/healthz | grep -qx ok
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+networks:
+  app: {}
+  proxy:
+    external: true
+    name: rplab-proxy-network

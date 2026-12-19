@@ -1,0 +1,12 @@
+services:
+  studio:
+    environment:
+      STUDIO_PUBLISH: github-main
+      APP_KEY_FILE: /run/secrets/github-app.pem
+    volumes:
+      - type: bind
+        source: ${RPLAB_DATA:?}/github-app.pem
+        target: /run/secrets/github-app.pem
+        read_only: true
+        bind:
+          create_host_path: false

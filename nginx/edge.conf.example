@@ -1,0 +1,43 @@
+map $uri $rplab_path {
+    default $uri;
+    ~^/studio/ /studio;
+}
+
+log_format rplab '$remote_addr [$time_local] "$host" "$request_method $rplab_path $server_protocol" '
+                 '$status $body_bytes_sent rt=$request_time up=$upstream_status "$http_user_agent"';
+
+limit_req_zone $binary_remote_addr zone=rplab_limit:1m rate=20r/s;
+
+server {
+    listen 80;
+    server_name SITE_DOMAIN;
+    access_log /var/log/nginx/sites/rplab.access.log rplab;
+    error_log /var/log/nginx/sites/rplab.error.log crit;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+        default_type text/plain;
+    }
+
+    location / { return 301 https://SITE_DOMAIN$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    server_name SITE_DOMAIN;
+    ssl_certificate /etc/letsencrypt/live/SITE_DOMAIN/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/SITE_DOMAIN/privkey.pem;
+    include /etc/nginx/snippets/ssl-settings.conf;
+    include /etc/nginx/snippets/block-scanners.conf;
+    access_log /var/log/nginx/sites/rplab.access.log rplab;
+    error_log /var/log/nginx/sites/rplab.error.log crit;
+    client_max_body_size 8m;
+
+    location / {
+        limit_req zone=rplab_limit burst=50 nodelay;
+        limit_req_status 429;
+        set $site_upstream rplab-internal-nginx;
+        proxy_pass http://$site_upstream:8080;
+        include /etc/nginx/snippets/proxy-headers.conf;
+    }
+}

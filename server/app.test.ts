@@ -43,6 +43,10 @@ test('로컬 전용 인증, 원본 충돌, 이미지 처리, 게시 경계', asy
   const headers = { host: '127.0.0.1:4180', origin, 'x-studio': '1', cookie: '' };
   const post = (url: string, payload: object) =>
     app.inject({ method: 'POST', url, headers, payload });
+  const health = await app.inject({ url: '/healthz', headers });
+  assert.equal(health.statusCode, 200);
+  assert.equal(health.body, 'ok');
+  assert.equal((await app.inject({ url: '/healthz', headers: { host: 'other' } })).statusCode, 403);
   for (const url of ['/', '/api/content', '/images/home/hero-robot.webp', '/assets/foo.js'])
     assert.equal((await app.inject({ url, headers })).statusCode, 401);
   assert.equal((await post('/api/publish', {})).statusCode, 401);
